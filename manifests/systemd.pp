@@ -7,6 +7,7 @@ class network::systemd {
   $bridges = $network::bridges
   $vlans = $network::vlans
   $ignore = $network::ignore
+  $routed_ips = $network::routed_ips
 
   file { '/etc/resolv.conf':
     ensure => link,

@@ -8,3 +8,9 @@ LLMNR=no
 
 [DHCPv4]
 UseDNS=no
+
+<% @routed_ips.select { |k, _| k == @vlan_name }.each do |ip| -%>
+[Route]
+Destination=<%= @ip %>
+Gateway=_dhcp4
+<% end -%>

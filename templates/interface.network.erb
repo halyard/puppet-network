@@ -14,3 +14,9 @@ UseDNS=no
 <% if @iface == @primary_interface -%>
 RouteMetric=1000
 <% end -%>
+
+<% @routed_ips.select { |k, _| k == @iface }.each do |ip| -%>
+[Route]
+Destination=<%= @ip %>
+Gateway=_dhcp4
+<% end -%>
