@@ -15,8 +15,10 @@ UseDNS=no
 RouteMetric=1000
 <% end -%>
 
-<% @routed_ips.select { |k, _| k == @iface }.each do |ip| -%>
+<% @routed_ips.select { |k, _| k == @iface }.each do |_, ips| -%>
+<% ips.each do |ip| -%>
 [Route]
-Destination=<%= @ip %>
+Destination=<%= ip %>
 Gateway=_dhcp4
+<% end -%>
 <% end -%>
